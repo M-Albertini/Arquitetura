@@ -1,0 +1,14 @@
+flowchart  TD
+
+    subgraph SA ["API"]
+        Catalog["Catalogo <br> Listar e buscar Livros"]
+        Loan["Emprestimo<br> Empresta e devole livros"]
+        Notification["Notificação<br> monitora e notifica prazo"]
+        end
+
+        Email["Email (Serviço externo)"]
+
+        Loan -->|consulta| Catalog
+        Loan -->|aciona| Notification
+        Notification -->|chama|Email
+        

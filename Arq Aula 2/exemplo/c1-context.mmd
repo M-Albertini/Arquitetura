@@ -1,0 +1,9 @@
+flowchart LR
+    User(["Usuario <br> pesquisa e empresta libro"])
+    Livraria["Bibliotecario <br> Cadastra livro e gerencia emprestimo"]
+    System["Sistema de biblioteca"]
+    Email["Serviço de e-mail"]
+
+    User -->|pesquisa e empresa | System
+    Livraria -->|Cadastra e gerencia livro |System
+    System -->| Notifica o usuario| Email

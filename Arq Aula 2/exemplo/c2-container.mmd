@@ -1,0 +1,20 @@
+flowchart TD
+    User(["Usuário"])
+    Bibliotecario(["Bibliotecário"])
+
+    subgraph SB["Sistema da Biblioteca"]
+        App["App do Usuário"]
+        Backoffice["App do Bibliotecário"]
+        Server["API"]
+        DB[("Banco de Dados")]
+    end
+
+    Email["Serviço de email"]
+
+
+    User -->|pesquisa e empresa| App
+    Bibliotecario -->|gerencia livro| Backoffice
+    App -->|Chama API| Server
+    Backoffice -->|Chama API| Server
+    Server -->|Lê e grava| DB
+    Server --->|Monitora e notifica| Email

@@ -1,0 +1,26 @@
+classDiagram
+    class Loan {
+        - ID
+        - Book
+        - dueDate
+        - returnDate
+        - LoanDate
+        + loan(book,user,dueDate,returnDate, loanDate)
+        + renew(book,user,dueDate)
+        + return(book,user)
+        + isOverDue()
+    }
+
+    class Notification {
+        <<interface>>
+        + notify (low)
+    }
+
+    class EmailNotifier {
+        + notify(loan)
+    }
+
+
+    Loan--> Notification : usa
+    EmailNotifier ..|> Notification : implementa
+    
